@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti ✨</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #FFF2F4;
+      --blush: #FCD0D6;
+      --rose: #E06D80;
+      --deep: #8C2E3C;
+      --gold: #F7A3B3;
+      --soft: #FFF9FA;
+    }
+
+    body {
+      background: var(--deep);
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 50%, rgba(247, 163, 179, 0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 15% 10%, rgba(224, 109, 128, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 85% 90%, rgba(224, 109, 128, 0.12) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.4;
+      }
+
+      90% {
+        opacity: 0.2;
+      }
+
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      width: 90%;
+      background: rgba(255, 242, 244, 0.04);
+      border: 1px solid rgba(247, 163, 179, 0.3);
+      border-radius: 20px;
+      padding: 3.5rem 3rem;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      animation: appear 1.2s cubic-bezier(0.2, 0, 0.1, 1) both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .ornament-top {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      opacity: 0.6;
+      margin-bottom: 2rem;
+      animation: appear 1.4s 0.3s both;
+    }
+
+    .main-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--cream);
+      animation: appear 1.4s 0.5s both;
+    }
+
+    .main-text em {
+      color: var(--blush);
+      font-style: normal;
+    }
+
+    .divider {
+      width: 50px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+      animation: appear 1.4s 0.7s both;
+    }
+
+    .sub-text {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255, 242, 244, 0.65);
+      letter-spacing: 0.04em;
+      animation: appear 1.4s 0.9s both;
+    }
+
+    .signature {
+      margin-top: 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--gold);
+      opacity: 0.8;
+      animation: appear 1.4s 1.1s both;
+    }
+
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(247, 163, 179, 0.45);
+      border-style: solid;
+    }
+
+    .corner-tl {
+      top: 14px;
+      left: 14px;
+      border-width: 1px 0 0 1px;
+      border-radius: 2px 0 0 0;
+    }
+
+    .corner-tr {
+      top: 14px;
+      right: 14px;
+      border-width: 1px 1px 0 0;
+      border-radius: 0 2px 0 0;
+    }
+
+    .corner-bl {
+      bottom: 14px;
+      left: 14px;
+      border-width: 0 0 1px 1px;
+      border-radius: 0 0 0 2px;
+    }
+
+    .corner-br {
+      bottom: 14px;
+      right: 14px;
+      border-width: 0 1px 1px 0;
+      border-radius: 0 0 2px 0;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 2.5rem 1.5rem;
+      }
+
+      .main-text {
+        font-size: clamp(1.2rem, 5.5vw, 1.6rem);
+        line-height: 1.5;
+      }
+
+      .sub-text {
+        font-size: 0.78rem;
+        line-height: 1.6;
+      }
+
+      .signature {
+        margin-top: 2rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="card">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="ornament-top">★</div>
+
+    <p class="main-text">
+      Tienes todo lo que necesitas.<br>
+      La inteligencia para lograrlo,<br>
+      la fuerza para no rendirte<br>
+      y la luz para iluminar<br>
+      cualquier camino que elijas<br>
+      <em>Eres la estrella más brillante.</em><br>
+      <em>Y una estrella en ascenso.</em>
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="sub-text">
+      No importa el día, la clase o el examen,<br>
+      cada paso que das es exactamente el correcto<br>
+      hacia un futuro mejor.<br>
+      Mucha suerte en tu examen, mi Cielito .
+    </p>
+
+    <p class="signature">Con todo mi cariño, mi reina hermosa❤️ </p>
+  </div>
+
+  <script>
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width = p.style.height = (Math.random() * 2.5 + 1) + 'px';
+      p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(p);
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti ✨</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #FFF2F4;
+      --blush: #FCD0D6;
+      --rose: #E06D80;
+      --deep: #8C2E3C;
+      --gold: #F7A3B3;
+      --soft: #FFF9FA;
+    }
+
+    body {
+      background: var(--cream);
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 10% 20%, rgba(224, 109, 128, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 90% 80%, rgba(247, 163, 179, 0.14) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    header .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--deep);
+      line-height: 1.15;
+    }
+
+    header p {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--rose);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+        max-width: 290px;
+        margin: 0 auto;
+        gap: 1.5rem;
+      }
+
+      .page {
+        padding: 2rem 1rem 3rem;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    .card-wrapper {
+      perspective: 1000px;
+      cursor: pointer;
+      aspect-ratio: 3/4;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+      border-radius: 12px;
+    }
+
+    .card-wrapper.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .card-front {
+      background: var(--blush);
+      border: 1px solid rgba(247, 163, 179, 0.45);
+      display: flex;
+      align-items: stretch;
+    }
+
+    .card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-front .placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--rose);
+      background: linear-gradient(135deg, var(--blush), var(--soft));
+    }
+
+    .card-front .placeholder .icon {
+      font-size: 2.5rem;
+      opacity: 0.5;
+    }
+
+    .card-front .placeholder span {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .card-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(140, 46, 60, 0.3) 100%);
+      pointer-events: none;
+    }
+
+    .card-back {
+      background: var(--deep);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      border: 1px solid rgba(247, 163, 179, 0.3);
+    }
+
+    .card-back::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(247, 163, 179, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-back .ornament {
+      font-size: 1.2rem;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 1rem;
+      letter-spacing: 0.3em;
+    }
+
+    .card-back .phrase {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-back .line {
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+      margin: 1rem auto 0;
+    }
+
+    .card-wrapper.flipped .card-front {
+      pointer-events: none;
+    }
+
+    .progress {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose);
+      opacity: 0.7;
+    }
+
+    .progress .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 0.6rem;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blush);
+      border: 1px solid var(--rose);
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: var(--rose);
+    }
+
+    .redirect-msg {
+      text-align: center;
+      margin-top: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--rose);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .redirect-msg.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <h1>Toca cada carta<br>y descubre algo</h1>
+    </header>
+
+    <div class="grid" id="grid">
+    </div>
+
+    <div class="progress">
+      <span id="progress-text">0 de 3 descubiertas</span>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <p class="redirect-msg" id="redirect-msg">
+      Abriendo tu sorpresa final...
+    </p>
+  </div>
+
+  <script>
+    const phrases = [
+      "Cuando mires estas fotos, quiero que mires a la mujer exitosa que eres. A la gran mujer que eres, a la inteligente y capaz mujer que eres.",
+      "Cuando mires estas fotos, verás en tus ojos la chispa de una gran chica. Tan linda, tan bella, tan guapa, tan hermosa <3 .",
+      "Y cuando mires estas, tus fotos, verás a la linda chica que está a punto de graduarse. Empezamos la primera semana de examenes de tu último año de estudios. Mucha suerte, preciosa <3."
+    ];
+
+    const grid = document.getElementById('grid');
+    const dotsContainer = document.getElementById('dots');
+    const progressText = document.getElementById('progress-text');
+    const redirectMsg = document.getElementById('redirect-msg');
+    let flippedCount = 0;
+
+    const cardImages = [
+      'foto1.png',
+      'foto2.jpg',
+      'foto3.jpg'
+    ];
+
+    phrases.forEach((phrase, i) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'card-wrapper';
+      wrapper.dataset.index = i;
+
+      const stars = '✦ '.repeat(i + 1).trim();
+
+      wrapper.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">
+          <img src="${cardImages[i]}" alt="Foto ${i + 1}" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" style="display: none;">
+          <div class="placeholder">
+            <div class="icon">🖼</div>
+            <span>Foto ${i + 1}</span>
+          </div>
+        </div>
+        <div class="card-back">
+          <div class="ornament">${stars}</div>
+          <p class="phrase">${phrase}</p>
+          <div class="line"></div>
+        </div>
+      </div>
+    `;
+
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.id = `dot-${i}`;
+      dotsContainer.appendChild(dot);
+
+      wrapper.addEventListener('click', () => {
+        if (wrapper.classList.contains('flipped')) return;
+        wrapper.classList.add('flipped');
+        flippedCount++;
+        document.getElementById(`dot-${i}`).classList.add('active');
+        progressText.textContent = `${flippedCount} de 3 descubiertas`;
+
+        if (flippedCount === 3) {
+          redirectMsg.classList.add('show');
+          setTimeout(() => {
+            window.location.href = 'sorpresa.html';
+          }, 2200);
+        }
+      });
+
+      grid.appendChild(wrapper);
+    });
+  </script>
+</body>
+
+</html>
